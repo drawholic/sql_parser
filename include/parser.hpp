@@ -9,11 +9,11 @@ class Parser
     std::string buffer;
     Tokenizer tokenizer;
     std::vector<Token> tokens;
+    void set_buffer(std::string&);
     
 public:
     Parser();
     void parse(std::string&);
-    void set_buffer(std::string&);
     void print();
 
 };
