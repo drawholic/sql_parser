@@ -36,6 +36,18 @@ void Tokenizer::skip_ws()
     while(pos < buffer.length() && std::isspace(buffer[pos])) pos++;
 };
 
+Token Tokenizer::handle_identifier_or_keyword()
+{
+    std::string val;
+    while(std::isalnum(peek()) || peek() == '_') val += get();
+    std::string upper_val;
+    for(auto ch : val) upper_val += std::toupper(ch);
+
+    if(is_keyword(upper_val))
+        return {TokenType::KEYWORD, upper_val};
+    return {TokenType::IDENTIFIER, val};
+};
+
 Token Tokenizer::next_token()
 {
     skip_ws();
@@ -47,16 +59,7 @@ Token Tokenizer::next_token()
     // identifier or keyword
     if(std::isalpha(c) || c == '_')
     {
-        std::string val;
-        while(std::isalnum(peek()) || peek() == '_') val += get();
-        std::string upper_val;
-        for(auto ch : val) upper_val += std::toupper(ch);
-        if(
-            is_keyword(upper_val)
-            // upper_val == "SELECT" || upper_val == "FROM" || upper_val == "WHERE"
-        )
-            return {TokenType::KEYWORD, upper_val};
-        return {TokenType::IDENTIFIER, val};
+        return handle_identifier_or_keyword(); 
     };
 
     // string
