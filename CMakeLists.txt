@@ -24,7 +24,7 @@ enable_testing()
 
 add_executable(hello_test tests/sometest.cpp)
 
-target_link_libraries(hello_test GTest::gtest_main)
+target_link_libraries(hello_test GTest::gtest_main parser)
 
 include(GoogleTest)
 gtest_discover_tests(hello_test)
