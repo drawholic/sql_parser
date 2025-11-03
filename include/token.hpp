@@ -3,7 +3,8 @@
 
 #include <string>
 #include <iostream>
-
+#include <vector>
+#include <algorithm>
 enum class TokenType
 {
     IDENTIFIER,
@@ -20,6 +21,8 @@ struct Token{
     std::string value;
 };
 void print_token(Token t);
+
+bool is_keyword(std::string&);
 
 
 #endif
