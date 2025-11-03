@@ -57,6 +57,26 @@ Token Tokenizer::handle_string()
     return {TokenType::STRING, val};
 };
 
+Token Tokenizer::handle_number()
+{
+    std::string val
+    while(std::isdigit(peek())) val += get();
+    return {TokenType::NUMBER, val};
+};
+
+Token Tokenizer::handle_operator()
+{
+    std::string val;
+    val += get();
+    return {TokenType::OPERATOR, val};
+};
+Token Tokenizer::handle_punctuation()
+{
+    std::string val;
+    val += get();
+    return {TokenType::PUNCTUATION, val};
+};
+
 
 Token Tokenizer::next_token()
 {
@@ -75,31 +95,25 @@ Token Tokenizer::next_token()
     // string
     if(c == '\'' || c == '"')
     {
-        handle_string();
+        return handle_string();
     }
 
     // number
     if(std::isdigit(c))
     {
-        std::string val;
-        while(std::isdigit(peek())) val += get();
-        return {TokenType::NUMBER, val};
+       return handle_number();
     }
 
     // punctuation
     if(c == ',' || c == ';' || c == '*')
     {
-        std::string val;
-        val += get();
-        return {TokenType::PUNCTUATION, val};
+       return handle_punctuation();
     }
 
     // operator
     if(c == '=' || c == '<' || c == '>')
     {
-        std::string val;
-        val += get();
-        return{TokenType::OPERATOR, val}; 
+        return handle_operator();
     };
 
     // unknown
