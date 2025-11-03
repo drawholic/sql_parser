@@ -14,6 +14,9 @@ class Tokenizer
     char peek();
     void skip_ws();
     Token next_token();
+
+    Token handle_identifier_or_keyword();
+    Token handle_string();
 public:
     Tokenizer();
     void tokenize(std::string&, std::vector<Token>&);
