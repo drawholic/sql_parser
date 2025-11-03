@@ -17,6 +17,9 @@ class Tokenizer
 
     Token handle_identifier_or_keyword();
     Token handle_string();
+    Token handle_number();
+    Token handle_punctuation();
+    Token handle_operator();
 public:
     Tokenizer();
     void tokenize(std::string&, std::vector<Token>&);
