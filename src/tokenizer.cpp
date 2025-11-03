@@ -51,7 +51,10 @@ Token Tokenizer::next_token()
         while(std::isalnum(peek()) || peek() == '_') val += get();
         std::string upper_val;
         for(auto ch : val) upper_val += std::toupper(ch);
-        if(upper_val == "SELECT" || upper_val == "FROM" || upper_val == "WHERE")
+        if(
+            is_keyword(upper_val)
+            // upper_val == "SELECT" || upper_val == "FROM" || upper_val == "WHERE"
+        )
             return {TokenType::KEYWORD, upper_val};
         return {TokenType::IDENTIFIER, val};
     };
