@@ -39,11 +39,5 @@ void print_token(Token t)
 bool is_keyword(std::string& val)
 {
 
-    if(std::find(keywords.begin(), keywords.end(), val) != keywords.end())
-    {
-        return true;
-    }else{
-        return false;
-    }
-    
+    return std::find(keywords.begin(), keywords.end(), val) != keywords.end();
 };
