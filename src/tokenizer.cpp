@@ -48,6 +48,16 @@ Token Tokenizer::handle_identifier_or_keyword()
     return {TokenType::IDENTIFIER, val};
 };
 
+Token Tokenizer::handle_string()
+{
+    char quote = get();
+    std::string val;
+    while(peek() != quote && peek() != '\0') val += get();
+    if(peek() == quote) get();
+    return {TokenType::STRING, val};
+};
+
+
 Token Tokenizer::next_token()
 {
     skip_ws();
@@ -65,11 +75,7 @@ Token Tokenizer::next_token()
     // string
     if(c == '\'' || c == '"')
     {
-        char quote = get();
-        std::string val;
-        while(peek() != quote && peek() != '\0') val += get();
-        if(peek() == quote) get();
-        return {TokenType::STRING, val};
+        handle_string();
     }
 
     // number
